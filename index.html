@@ -226,7 +226,14 @@
 <script src="events-data.js"></script>
 <script src="youtube-data.js"></script>
 <script>
-const EV = (window.EVENT_DATA || []).map(e => ({ ...e, group: "event" }));
+// 毎年の記念日。from = 最初の年(その年の分は events-data.js にある)。1周年から、今年の5年先までをその場で作る
+const ANNIVERSARIES = [
+  { md: "12-07", from: 2022, label: n => `デビュー${n}周年！` },
+  { md: "09-03", from: 2022, label: n => `結成${n}周年！` },
+];
+const ANNIV_EV = ANNIVERSARIES.flatMap(a => Array.from({ length: new Date().getFullYear() + 5 - a.from }, (_, i) =>
+  ({ date: `${a.from + i + 1}-${a.md}`, name: a.label(i + 1), kind: "記念日", city: "", venue: "", checked: true })));
+const EV = [...(window.EVENT_DATA || []), ...ANNIV_EV].map(e => ({ ...e, group: "event" }));
 const YT = (window.YT_DATA || []).filter(v => v.date).map(v => ({ ...v, group: v.kind === "ショート" ? "short" : "video" }));
 const ALL = [...EV, ...YT].sort((a, b) => a.date < b.date ? 1 : -1);
 const $ = s => document.querySelector(s);
@@ -240,7 +247,7 @@ const playAttr = x => x.mfk ? `data-open="${esc(x.id)}"` : `data-play="${esc(x.i
 // カレンダーの升目は数が少ないのですぐ読む。長い一覧は見えてから読む(lazy)
 const thumb = (x, lazy) => `<img class="thumb" src="https://i.ytimg.com/vi/${esc(x.id)}/mqdefault.jpg" alt="${esc(x.title)}" title="${esc(x.title)}" ${lazy ? "loading=\"lazy\" " : ""}${playAttr(x)}>`;
 
-$("#sub").textContent = `コンサート等 ${EV.length}件・YouTube ${YT.filter(v => v.group === "video").length}本・ショート ${YT.filter(v => v.group === "short").length}本`;
+$("#sub").textContent = `コンサート等 ${(window.EVENT_DATA || []).length}件・YouTube ${YT.filter(v => v.group === "video").length}本・ショート ${YT.filter(v => v.group === "short").length}本`;
 
 function groups() { return [...document.querySelectorAll("#filters input:checked")].map(i => i.value); }
 function visible() { const g = groups(); return ALL.filter(x => g.includes(x.group)); }
