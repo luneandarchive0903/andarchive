@@ -85,7 +85,6 @@
   .body a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
   .body a:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
   .where { color: var(--muted); font-size: 12px; }
-  .unchecked { color: var(--muted); font-size: 11px; }
   .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
   .month { font-family: "Cormorant Garamond", "Shippori Mincho", serif; font-size: 18px; font-weight: 500; color: var(--accent-text); margin: 22px 0 4px; letter-spacing: .06em; }
   .count { color: var(--muted); font-size: 12px; }
@@ -211,7 +210,7 @@
 
 <div class="foot">
   <p>&ARCHIVE は &TEAM の<strong>非公式</strong>ファンアーカイブです。&TEAM・所属事務所・YouTube とは関係がなく、承認も受けていません。お金はとらず、広告も載せていません。</p>
-  <p>コンサート・記念日の日付と会場は、運営者が自分で書いたものです(「未確認」の印は、まだ確かめていないもの)。動画のタイトル・サムネイル・再生は YouTube のものです(YouTube API Services を使っています)。公式の写真・ロゴ・文章は載せていません。</p>
+  <p>コンサート・記念日の日付と会場は、運営者が自分で書いたものです。動画のタイトル・サムネイル・再生は YouTube のものです(YouTube API Services を使っています)。公式の写真・ロゴ・文章は載せていません。</p>
   <p>内容に問題があれば、すぐに直す・消します。<a href="about.html">このサイトについて・プライバシーポリシー・連絡先</a> / <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a></p>
 </div>
 
@@ -251,7 +250,7 @@ function itemHTML(x, showYear) {
   if (x.group === "event") {
     const where = [x.city, x.venue].filter(Boolean).join(" ");
     return `<div class="item"><span class="d">${d}</span><span class="tag ${esc(x.kind)}">${esc(x.kind)}</span>
-      <span class="body">${esc(x.name)}${where ? `<div class="where">${esc(where)}</div>` : ""}${x.checked ? "" : `<span class="unchecked">未確認</span>`}</span></div>`;
+      <span class="body">${esc(x.name)}${where ? `<div class="where">${esc(where)}</div>` : ""}</span></div>`;
   }
   return `<div class="item"><span class="d">${d}</span><span class="tag ${esc(x.kind)}">${esc(x.kind)}</span>${LOCAL ? thumb(x, true) : ""}
     <span class="body"><a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener" ${LOCAL && !x.mfk ? playAttr(x) : ""}>${esc(x.title)}</a></span></div>`;
