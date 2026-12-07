@@ -1,0 +1,393 @@
+<title>&ARCHIVE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+  /* 雪明かり: 濃紺と淡い青銀(選んだ理由と見本は デザインの好み.md) */
+  :root {
+    --bg: #0D1320; --card: #131B2B; --card-quiet: #101725;
+    --ink: #E6EAF2; --muted: #8F9BB2;
+    --accent: #A9CBEA; --accent-text: #BBD6EE; --on-accent: #0D1320;
+    --peach: #1C2638; --line: #222C40; --line-strong: #3A4760;
+    --concert: #A9CBEA; --anniv: #E6EAF2; --video: #7E97BD; --short: #B7A9D6;
+    --sun: #C9A7B4; --sat: #A9CBEA; --snow: rgba(230, 234, 242, .5);
+    color-scheme: dark;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg); color: var(--ink);
+    max-width: 880px; margin: 0 auto; line-height: 1.7; letter-spacing: .02em;
+    padding-block: 0 56px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+  /* 見出し: 雪が舞うように点を置くだけ。動かさない */
+  .mast {
+    padding: 56px 0 32px; position: relative;
+    background-image:
+      radial-gradient(1.5px 1.5px at 62% 22%, var(--snow) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 58%, var(--snow) 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 30%, var(--snow) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 76%, var(--snow) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 94% 68%, var(--snow) 50%, transparent 51%),
+      radial-gradient(1px 1px at 54% 48%, var(--snow) 50%, transparent 51%);
+  }
+  h1 { font-family: "Shippori Mincho", "Yu Mincho", serif; font-weight: 500; font-size: 30px; letter-spacing: .12em; line-height: 1.4; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 8px; letter-spacing: .06em; }
+  .sub + .sub { margin-top: 2px; }
+
+  .tabs { display: flex; gap: 28px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .tabs button {
+    border: none; background: none; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 8px 0 12px; margin-bottom: -1px; cursor: pointer; border-bottom: 1px solid transparent; letter-spacing: .08em;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .card { background: none; border: none; padding: 0; margin-bottom: 20px; }
+  .card.hero { border: none; }
+  .filters { display: flex; gap: 6px 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .filters label { cursor: pointer; display: inline-flex; align-items: center; }
+  .filters input { margin-right: 6px; accent-color: var(--accent); width: 12px; height: 12px; }
+
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  input[type=date], input[type=search] {
+    font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 2px;
+    border: 1px solid var(--line-strong); background: none; color: var(--ink);
+  }
+  input[type=search] { flex: 1; min-width: 160px; }
+  .small-btn {
+    font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 2px; border: 1px solid transparent;
+    background: none; color: var(--muted); cursor: pointer;
+  }
+  .small-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+  .yearhead { font-family: "Cormorant Garamond", "Shippori Mincho", serif; font-size: 24px; font-weight: 500; color: var(--ink); margin: 8px 0 6px; letter-spacing: .04em; }
+  .yearhead .ago { font-family: "Zen Kaku Gothic New", sans-serif; background: none; color: var(--accent-text); border-radius: 0; padding: 0; font-size: 12px; margin-left: 10px; }
+  .item { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; align-items: baseline; }
+  .item:first-of-type { border-top: none; }
+  .d { color: var(--muted); font-size: 12px; white-space: nowrap; min-width: 4.6em; font-variant-numeric: tabular-nums; }
+  .tag { font-size: 11px; font-weight: 500; white-space: nowrap; padding: 0; background: none; letter-spacing: .06em; }
+  .tag.コンサート { color: var(--concert); }
+  .tag.ファンミーティング, .tag.記念イベント, .tag.記念日 { color: var(--anniv); }
+  .tag.動画, .tag.ライブ配信 { color: var(--video); }
+  .tag.ショート { color: var(--short); }
+  .body { flex: 1; min-width: 0; word-break: break-word; }
+  .body a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .body a:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
+  .where { color: var(--muted); font-size: 12px; }
+  .unchecked { color: var(--muted); font-size: 11px; }
+  .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .month { font-family: "Cormorant Garamond", "Shippori Mincho", serif; font-size: 18px; font-weight: 500; color: var(--accent-text); margin: 22px 0 4px; letter-spacing: .06em; }
+  .count { color: var(--muted); font-size: 12px; }
+  .foot { color: var(--muted); font-size: 11px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .foot p + p { margin-top: 6px; }
+  .foot a { color: var(--accent-text); }
+  .foot strong { color: var(--ink); font-weight: 500; }
+  @media (max-width: 480px) { .item { flex-wrap: wrap; gap: 4px 12px; } .body { flex-basis: 100%; } }
+
+  /* 月間カレンダー */
+  .calnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; margin-bottom: 18px; }
+  .calttl { flex: 1; text-align: center; font-family: "Cormorant Garamond", "Shippori Mincho", serif; font-size: 34px; font-weight: 500; line-height: 1.2; min-width: 8em; font-variant-numeric: lining-nums; letter-spacing: .04em; }
+  .calttl small { display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: .1em; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .wd { font-size: 11px; font-weight: 400; text-align: center; padding: 8px 0; color: var(--muted); border-bottom: 1px solid var(--line); letter-spacing: .1em; }
+  .wd.sun, .cell.sun .dn { color: var(--sun); }
+  .wd.sat, .cell.sat .dn { color: var(--sat); }
+  .cell {
+    min-height: 92px; padding: 6px 5px; border: none; border-bottom: 1px solid var(--line);
+    background: none; cursor: pointer; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    font: inherit; color: inherit; text-align: left;
+  }
+  .cell.out { cursor: default; }
+  button.cell:hover { background: var(--card); }
+  .cell:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .cell.sel { box-shadow: inset 0 0 0 1px var(--accent); }
+  .dn { font-family: "Cormorant Garamond", serif; font-size: 16px; font-weight: 500; line-height: 1.2; font-variant-numeric: lining-nums; }
+  .cell.today .dn { background: var(--accent); color: var(--on-accent); border-radius: 0; padding: 0 5px; align-self: flex-start; }
+  .chip { max-width: 100%; font-size: 10.5px; line-height: 1.4; padding: 0 0 0 5px; border-left: 2px solid var(--c, var(--accent)); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip.event, .dot.event { --c: var(--concert); }
+  .chip.anniv, .dot.anniv { --c: var(--anniv); }
+  .chip.video, .dot.video { --c: var(--video); }
+  .chip.short, .dot.short { --c: var(--short); }
+  .dots { display: none; gap: 3px; flex-wrap: wrap; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 12px; }
+  .legend span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--c); }
+  #dayinfo { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+  .dayhead { font-family: "Shippori Mincho", "Yu Mincho", serif; font-size: 17px; font-weight: 500; margin-bottom: 6px; letter-spacing: .06em; }
+  .sub2 { font-size: 12px; font-weight: 500; color: var(--accent-text); margin: 18px 0 2px; letter-spacing: .06em; }
+
+  /* サムネと再生 */
+  .thumbs { display: flex; flex-direction: column; gap: 3px; }
+  .thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; background: var(--line); cursor: pointer; }
+  .thumb:hover { outline: 1px solid var(--accent); }
+  .more { font-size: 10.5px; color: var(--muted); }
+  .item .thumb { width: 120px; flex: none; align-self: center; }
+  .player { border: none; border-radius: 0; padding: 0; width: min(880px, 94vw); margin: auto; background: var(--card); color: var(--ink); }
+  .player::backdrop { background: rgba(5, 8, 14, .78); }
+  .player-frame { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; background: #000; }
+  .player-bar { display: flex; gap: 10px; align-items: center; padding: 10px 14px; }
+  .player-bar .t { flex: 1; min-width: 0; font-size: 14px; }
+  .player-bar a { font-size: 12px; color: var(--accent-text); white-space: nowrap; }
+  @media (max-width: 560px) {
+    .mast { padding: 36px 0 24px; }
+    h1 { font-size: 24px; }
+    .tabs { gap: 20px; }
+    .cell { min-height: 54px; padding: 4px 3px; }
+    .chip { display: none; }
+    .dots { display: flex; }
+    .thumbs .thumb:nth-child(n+2), .more { display: none; }
+    .item .thumb { width: 96px; }
+    .calttl { order: -1; flex-basis: 100%; margin-bottom: 8px; }
+    .calnav { justify-content: center; }
+  }
+</style>
+<header class="mast">
+  <h1>&ARCHIVE</h1>
+  <div class="sub">&TEAM 非公式ファンアーカイブ</div>
+  <div class="sub" id="sub"></div>
+</header>
+
+<div class="tabs">
+  <button data-view="cal" class="on">カレンダー</button>
+  <button data-view="ago">◯年前の今日</button>
+  <button data-view="timeline">年表</button>
+</div>
+
+<div class="card filters" id="filters">
+  <label><input type="checkbox" value="event" checked>コンサート・ファンミ・記念日</label>
+  <label><input type="checkbox" value="video" checked>動画・配信</label>
+  <label><input type="checkbox" value="short">ショート</label>
+</div>
+
+<section id="view-cal">
+  <div class="card">
+    <div class="calnav">
+      <button class="small-btn" data-mon="-12">« 前の年</button>
+      <button class="small-btn" data-mon="-1">‹ 前の月</button>
+      <div class="calttl" id="calttl"></div>
+      <button class="small-btn" data-mon="1">次の月 ›</button>
+      <button class="small-btn" data-mon="12">次の年 »</button>
+      <button class="small-btn" id="cal-today">今月</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span style="--c: var(--concert)">コンサート</span><span style="--c: var(--anniv)">ファンミ・記念日</span>
+      <span style="--c: var(--video)">動画・配信</span><span style="--c: var(--short)">ショート</span>
+    </div>
+    <div id="dayinfo"></div>
+  </div>
+</section>
+
+<section id="view-ago" hidden>
+  <div class="card hero">
+    <div class="row">
+      <input type="date" id="pick">
+      <button class="small-btn" data-shift="-1">前の日</button>
+      <button class="small-btn" data-shift="1">次の日</button>
+      <button class="small-btn" id="today-btn">今日</button>
+    </div>
+    <div id="ago"></div>
+  </div>
+</section>
+
+<section id="view-timeline" hidden>
+  <div class="card">
+    <div class="row"><input type="search" id="q" placeholder="さがす(例: 名古屋、GRandSLAM、縁)"><span class="count" id="tcount"></span></div>
+    <div class="row" id="years"></div>
+    <div id="timeline"></div>
+  </div>
+</section>
+
+<div class="foot">
+  <p>&ARCHIVE は &TEAM の<strong>非公式</strong>ファンアーカイブです。&TEAM・所属事務所・YouTube とは関係がなく、承認も受けていません。お金はとらず、広告も載せていません。</p>
+  <p>コンサート・記念日の日付と会場は、運営者が自分で書いたものです(「未確認」の印は、まだ確かめていないもの)。動画のタイトル・サムネイル・再生は YouTube のものです(YouTube API Services を使っています)。公式の写真・ロゴ・文章は載せていません。</p>
+  <p>内容に問題があれば、すぐに直す・消します。<a href="about.html">このサイトについて・プライバシーポリシー・連絡先</a> / <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a></p>
+</div>
+
+<dialog class="player" id="player">
+  <iframe class="player-frame" id="player-frame" title="YouTube動画" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="player-bar">
+    <div class="t" id="player-title"></div>
+    <a id="player-link" href="#" target="_blank" rel="noopener">YouTubeで開く</a>
+    <button class="small-btn" id="player-close">閉じる</button>
+  </div>
+</dialog>
+
+<script src="events-data.js"></script>
+<script src="youtube-data.js"></script>
+<script>
+const EV = (window.EVENT_DATA || []).map(e => ({ ...e, group: "event" }));
+const YT = (window.YT_DATA || []).filter(v => v.date).map(v => ({ ...v, group: v.kind === "ショート" ? "short" : "video" }));
+const ALL = [...EV, ...YT].sort((a, b) => a.date < b.date ? 1 : -1);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+// サムネと再生は、パソコンのページと公開サイト(github.io)だけ。claude.ai の成果物の中ではYouTubeの画像もプレーヤーも読めないので、リンクだけにする
+const LOCAL = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.endsWith(".github.io");
+// 子ども向け指定(mfk)の動画は、ページの中で再生しない(YouTubeの決まりで追跡を切る必要があるため)。押すとYouTubeで開く
+const playAttr = x => x.mfk ? `data-open="${esc(x.id)}"` : `data-play="${esc(x.id)}"`;
+// カレンダーの升目は数が少ないのですぐ読む。長い一覧は見えてから読む(lazy)
+const thumb = (x, lazy) => `<img class="thumb" src="https://i.ytimg.com/vi/${esc(x.id)}/mqdefault.jpg" alt="${esc(x.title)}" title="${esc(x.title)}" ${lazy ? "loading=\"lazy\" " : ""}${playAttr(x)}>`;
+
+$("#sub").textContent = `コンサート等 ${EV.length}件・YouTube ${YT.filter(v => v.group === "video").length}本・ショート ${YT.filter(v => v.group === "short").length}本`;
+
+function groups() { return [...document.querySelectorAll("#filters input:checked")].map(i => i.value); }
+function visible() { const g = groups(); return ALL.filter(x => g.includes(x.group)); }
+
+function itemHTML(x, showYear) {
+  const d = showYear ? x.date.replace(/-/g, "/") : x.date.slice(5).replace("-", "/");
+  if (x.group === "event") {
+    const where = [x.city, x.venue].filter(Boolean).join(" ");
+    return `<div class="item"><span class="d">${d}</span><span class="tag ${esc(x.kind)}">${esc(x.kind)}</span>
+      <span class="body">${esc(x.name)}${where ? `<div class="where">${esc(where)}</div>` : ""}${x.checked ? "" : `<span class="unchecked">未確認</span>`}</span></div>`;
+  }
+  return `<div class="item"><span class="d">${d}</span><span class="tag ${esc(x.kind)}">${esc(x.kind)}</span>${LOCAL ? thumb(x, true) : ""}
+    <span class="body"><a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener" ${LOCAL && !x.mfk ? playAttr(x) : ""}>${esc(x.title)}</a></span></div>`;
+}
+
+// ◯年前の今日
+let current = new Date();
+function renderAgo() {
+  $("#pick").value = ymd(current);
+  // 「◯年前」は選んだ日でなく本当の今日から数える。まだ来ていない日は出さない
+  const md = ymd(current).slice(5), y = new Date().getFullYear(), todayStr = ymd(new Date());
+  const hits = visible().filter(x => x.date.slice(5) === md && x.date <= todayStr);
+  const byYear = {};
+  hits.forEach(x => (byYear[x.date.slice(0, 4)] ||= []).push(x));
+  const years = Object.keys(byYear).sort().reverse();
+  if (!years.length) {
+    $("#ago").innerHTML = `<div class="empty">${+md.slice(0, 2)}月${+md.slice(3)}日には、記録がありません。「前の日」「次の日」で近くの日を見てください。</div>`;
+    return;
+  }
+  $("#ago").innerHTML = years.map(yr => {
+    const ago = y - +yr;
+    const label = ago === 0 ? "今年" : `${ago}年前`;
+    return `<div class="yearhead">${yr}年<span class="ago">${label}</span></div>` + byYear[yr].map(x => itemHTML(x, false)).join("");
+  }).join("<div style='height:10px'></div>");
+}
+$("#pick").addEventListener("change", e => { if (e.target.value) { current = new Date(e.target.value + "T00:00"); renderAgo(); } });
+document.querySelectorAll("[data-shift]").forEach(b => b.addEventListener("click", () => { current.setDate(current.getDate() + +b.dataset.shift); renderAgo(); }));
+$("#today-btn").addEventListener("click", () => { current = new Date(); renderAgo(); });
+
+// 年表
+let yearSel = "";
+function renderTimeline() {
+  const q = $("#q").value.trim().toLowerCase();
+  let rows = visible();
+  const yrs = [...new Set(rows.map(x => x.date.slice(0, 4)))].sort().reverse();
+  if (yearSel && !yrs.includes(yearSel)) yearSel = "";
+  $("#years").innerHTML = [`<button class="small-btn" data-y="" ${yearSel ? "" : "style='font-weight:700'"}>全部</button>`]
+    .concat(yrs.map(y => `<button class="small-btn" data-y="${y}" ${y === yearSel ? "style='font-weight:700'" : ""}>${y}</button>`)).join("");
+  if (yearSel) rows = rows.filter(x => x.date.startsWith(yearSel));
+  if (q) rows = rows.filter(x => [x.name, x.title, x.city, x.venue].filter(Boolean).join(" ").toLowerCase().includes(q));
+  $("#tcount").textContent = `${rows.length}件`;
+  let html = "", lastM = "";
+  rows.forEach(x => {
+    const m = x.date.slice(0, 7);
+    if (m !== lastM) { html += `<div class="month">${m.replace("-", "年")}月</div>`; lastM = m; }
+    html += itemHTML(x, false);
+  });
+  $("#timeline").innerHTML = html || `<div class="empty">見つかりません</div>`;
+}
+$("#years").addEventListener("click", e => { if (e.target.dataset.y !== undefined) { yearSel = e.target.dataset.y; renderTimeline(); } });
+$("#q").addEventListener("input", renderTimeline);
+
+// 月間カレンダー
+const DEBUT = new Date("2022-12-07T00:00");
+let calMonth = new Date(); calMonth.setDate(1);
+let calSel = ymd(new Date());
+const shortName = x => x.group === "event" ? ((x.name.match(/'([^']+)'/) || x.name.match(/『([^』]+)』/) || [, x.name])[1]) : x.title;
+const chipClass = x => x.group === "event" ? (x.kind === "コンサート" ? "event" : "anniv") : x.group;
+function renderCal() {
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const since = y * 12 + m - (DEBUT.getFullYear() * 12 + DEBUT.getMonth());
+  $("#calttl").innerHTML = `${y}年${m + 1}月<small>${since >= 0 ? `デビュー${Math.floor(since / 12)}年${since % 12}か月` : `デビューの${-since}か月前`}</small>`;
+  const byDay = {};
+  visible().forEach(x => { if (x.date.startsWith(`${y}-${pad(m + 1)}`)) (byDay[x.date] ||= []).push(x); });
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+  const todayStr = ymd(new Date());
+  let html = ["日", "月", "火", "水", "木", "金", "土"].map((w, i) => `<div class="wd ${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${w}</div>`).join("");
+  const weeks = Math.ceil((first.getDay() + new Date(y, m + 1, 0).getDate()) / 7);
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const ds = ymd(d), out = d.getMonth() !== m, items = byDay[ds] || [];
+    const cls = ["cell", out && "out", d.getDay() === 0 && "sun", d.getDay() === 6 && "sat", ds === todayStr && "today", ds === calSel && !out && "sel"].filter(Boolean).join(" ");
+    let chips = items.filter(x => x.group === "event").map(x => `<div class="chip ${chipClass(x)}" title="${esc(x.name)}">${esc(shortName(x))}</div>`).join("");
+    // サムネの枠(2枚まで)は普通の動画だけ。ショートは数だけ出して、中身は日を押した下の一覧で見る
+    const vids = items.filter(x => x.group === "video"), sN = items.filter(x => x.group === "short").length;
+    if (LOCAL && vids.length) {
+      chips += `<span class="thumbs">${vids.slice(0, 2).map(x => thumb(x, false)).join("")}</span>` + (vids.length > 2 ? `<span class="more">ほか${vids.length - 2}本</span>` : "");
+    } else if (vids.length) {
+      chips += `<div class="chip video">動画 ${vids.length}</div>`;
+    }
+    if (sN) chips += `<div class="chip short">ショート ${sN}</div>`;
+    const dots = items.slice(0, 8).map(x => `<span class="dot ${chipClass(x)}"></span>`).join("");
+    html += out ? `<div class="${cls}"></div>`
+      : `<button class="${cls}" data-day="${ds}" aria-label="${m + 1}月${d.getDate()}日 ${items.length}件"><span class="dn">${d.getDate()}</span>${chips}<span class="dots">${dots}</span></button>`;
+  }
+  $("#grid").innerHTML = html;
+  renderDay();
+}
+function renderDay() {
+  if (!calSel.startsWith(`${calMonth.getFullYear()}-${pad(calMonth.getMonth() + 1)}`)) { $("#dayinfo").innerHTML = ""; return; }
+  const [y, mo, d] = calSel.split("-");
+  const vis = visible();
+  const same = vis.filter(x => x.date === calSel);
+  const other = vis.filter(x => x.date.slice(5) === calSel.slice(5) && x.date !== calSel && x.date <= ymd(new Date()));
+  let html = `<div class="dayhead">${+y}年${+mo}月${+d}日</div>`;
+  html += same.length ? same.map(x => itemHTML(x, false)).join("") : `<div class="empty">この日の記録はありません</div>`;
+  if (other.length) html += `<div class="sub2">ほかの年の${+mo}月${+d}日</div>` + other.map(x => itemHTML(x, true)).join("");
+  $("#dayinfo").innerHTML = html;
+}
+$("#grid").addEventListener("click", e => {
+  const c = e.target.closest("[data-day]");
+  if (!c) return;
+  calSel = c.dataset.day; renderCal();
+});
+
+// 再生: サムネかタイトルを押すと、ページの中のプレーヤーで流す
+const byId = Object.fromEntries(YT.map(v => [v.id, v]));
+function play(id) {
+  const v = byId[id] || {};
+  $("#player-frame").src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+  $("#player-title").textContent = v.title || "";
+  $("#player-link").href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+  $("#player").showModal();
+}
+function stop() { $("#player-frame").src = "about:blank"; }
+document.addEventListener("click", e => {
+  const o = LOCAL && e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); e.stopPropagation(); window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(o.dataset.open)}`, "_blank", "noopener"); return; }
+  const t = LOCAL && e.target.closest("[data-play]");
+  if (!t) return;
+  e.preventDefault();
+  play(t.dataset.play);
+}, true);
+$("#player-close").addEventListener("click", () => $("#player").close());
+$("#player").addEventListener("close", stop);
+$("#player").addEventListener("click", e => { if (e.target === $("#player")) $("#player").close(); });
+document.querySelectorAll("[data-mon]").forEach(b => b.addEventListener("click", () => { calMonth.setMonth(calMonth.getMonth() + +b.dataset.mon); renderCal(); }));
+$("#cal-today").addEventListener("click", () => { calMonth = new Date(); calMonth.setDate(1); calSel = ymd(new Date()); renderCal(); });
+
+const views = { cal: renderCal, ago: renderAgo, timeline: renderTimeline };
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  Object.keys(views).forEach(v => $("#view-" + v).hidden = v !== b.dataset.view);
+  views[b.dataset.view]();
+}));
+document.querySelectorAll("#filters input").forEach(i => i.addEventListener("change", () => { renderCal(); renderAgo(); renderTimeline(); }));
+
+renderCal();
+</script>
