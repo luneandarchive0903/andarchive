@@ -412,5 +412,15 @@ document.querySelectorAll("#filters input").forEach(i => i.addEventListener("cha
 
 renderCal();
 </script>
+<!-- アクセス数を数える GoatCounter。公開中のサイトで開いた時だけ動かす(手元・成果物では数えない) -->
+<script>
+if (location.hostname === "luneandarchive0903.github.io") {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = "https://andarchive.goatcounter.com/count";
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>

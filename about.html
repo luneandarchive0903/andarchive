@@ -21,7 +21,7 @@
 <body>
 <p><a href="./">← &ARCHIVE にもどる</a></p>
 <h1>このサイトについて</h1>
-<p class="muted">最終更新: 2026年12月7日</p>
+<p class="muted">最終更新: 2026年12月22日</p>
 
 <h2>非公式のファンアーカイブです</h2>
 <p>&ARCHIVE は、&TEAM のコンサート・記念日と YouTube の投稿を、カレンダーと年表でふり返るための<strong>非公式</strong>のファンサイトです。&TEAM、所属事務所、YouTube、Google とは関係がなく、承認も受けていません。</p>
@@ -40,14 +40,25 @@
 
 <h2>プライバシーポリシー</h2>
 <ul>
-  <li><strong>このサイトが集める情報:</strong> ありません。会員登録・入力欄・アクセス解析はなく、このサイト自身はクッキーを使いません。</li>
+  <li><strong>このサイトが集める情報:</strong> 会員登録・入力欄はなく、このサイト自身はクッキーを使いません。どのくらい見られているかを知るために、次のアクセス解析だけを使っています。</li>
+  <li><strong>アクセス解析(GoatCounter):</strong> クッキーを使わないアクセス解析 <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> で、見られたページと回数・日時、どのページから来たか、ブラウザとOSの種類、画面の幅、言語、おおよその地域(国など)を数えています。IPアドレスは、地域を調べることと、同じ人の続けての訪問をまとめることに一時的に使われるだけで、保存されません。くわしくは <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter のプライバシーの説明(英語)</a>をご覧ください。</li>
   <li><strong>YouTube・Google が集める情報:</strong> このサイトは YouTube API Services を使っています。サムネイル画像は YouTube から、文字のフォントは Google Fonts から読み込みます。動画を再生すると YouTube の埋め込みプレーヤーが開き、YouTube がクッキーなどで閲覧の情報を集めることがあります。その扱いは <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>に従います。</li>
   <li>プレーヤーは、動画を押した時だけ開きます(勝手に開いて再生しません)。YouTube で「子ども向け」に指定された動画は、このサイトの中では再生せず、YouTube のページで開きます。</li>
-  <li>集めた情報を、運営者が人に渡したり売ったりすることはありません(そもそも集めていません)。</li>
+  <li>アクセス解析の数字は、サイトをよくするために運営者が見るだけです。人に渡したり売ったりすることはありません。</li>
 </ul>
 
 <h2>連絡先</h2>
 <p>メール: <a href="mailto:luneandarchive@gmail.com">luneandarchive@gmail.com</a></p>
 <p class="muted">権利をお持ちの方からのご指摘は、こちらへお願いします。</p>
+<!-- アクセス数を数える GoatCounter。公開中のサイトで開いた時だけ動かす(手元・成果物では数えない) -->
+<script>
+if (location.hostname === "luneandarchive0903.github.io") {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = "https://andarchive.goatcounter.com/count";
+  document.body.appendChild(s);
+}
+</script>
 </body>
 </html>
